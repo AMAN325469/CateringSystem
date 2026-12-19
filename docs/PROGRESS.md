@@ -1,12 +1,12 @@
 # Project Progress Log
 
-**Current Phase:** Phase 2 — Database Layer  
-**Next Exact Task:** Create the 8 entities, `BookingStatus` enum, `ApplicationDbContext`, `SeedData`, `DbSeeder`, `DemoDataSeeder`, generate EF Core migration, and create SQL scripts.  
-**Unresolved Errors:** None.
+**Current Phase:** Phase 3 — Services, ViewModels & Security Infrastructure  
+**Next Exact Task:** Create ViewModels, Options classes, `BookingStatusRules`, services (`IBookingService`, `ICatalogService`, `ICustomerService`, `IContactService`, `IAdminAuthService`, `IFileUploadService`, `IBookingReferenceGenerator`), security headers, CSV helper, and unit tests.  
+**Unresolved Errors:** None (note: live SQL Server schema parity execution not run on this machine because SQL Server/LocalDB is not installed).
 
 ## Phase Status
 - [x] Phase 1: Pre-flight, plan, repo, solution skeleton, `.gitignore`
-- [ ] Phase 2: Database: models, DbContext, seeds, migration, SQL scripts, schema parity check
+- [x] Phase 2: Database: models, DbContext, seeds, migration, SQL scripts, schema parity check
 - [ ] Phase 3: Services, view models, security infrastructure
 - [ ] Phase 4: Public website + booking module + contact + tracking
 - [ ] Phase 5: Admin authentication + admin area + enhancements
