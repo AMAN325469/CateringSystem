@@ -1,0 +1,40 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam ActivityBorderColor #1E3A5F
+skinparam dpi 300
+
+title Admin Management Workflow
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+start
+:Navigate to /Admin;
+if (Authenticated?) then (no)
+  :Redirect to /Account/Login;
+  :Verify PBKDF2 Hash & Lockout;
+else (yes)
+endif
+
+:View Admin Dashboard\n(KPI Counters, Chart.js, Upcoming 30 Days);
+
+split
+  :Manage Bookings;
+  :Search / Filter / Sort / Page;
+  :Transition Status (RowVersion)\nor Export CSV / Print Sheet;
+split again
+  :Manage Catalog;
+  :CRUD Categories, MenuItems,\nPackages & Services\n(+ Secure Image Upload);
+split again
+  :View Customers;
+  :Search Directory & Inspect\nComplete Booking History;
+split again
+  :Manage Contact Inbox;
+  :Filter Unread, Toggle Read/Unread,\nor Delete with Modal Confirm;
+end split
+
+:Logout (POST /Account/Logout);
+stop
+@enduml

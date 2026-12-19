@@ -1,0 +1,26 @@
+digraph DFD_Level_0 {
+  rankdir=LR;
+  bgcolor="#FFFFFF";
+  dpi=300;
+  fontname="Segoe UI";
+  node [fontname="Segoe UI", fontsize=13, color="#1E3A5F", fontcolor="#1D2B28"];
+  edge [fontname="Segoe UI", fontsize=11, color="#1E3A5F", fontcolor="#1D2B28"];
+
+  labelloc="t";
+  label=<<b>Data Flow Diagram — Level 0 (Context Diagram)</b><br/><font point-size="10">Catering Management and Online Booking System | MCA Mini Project BMC-353</font>>;
+
+  Customer [shape=box, style="filled", fillcolor="#F6F5F0", penwidth=1.8, label="Customer\n(External Entity)"];
+  Admin [shape=box, style="filled", fillcolor="#F6F5F0", penwidth=1.8, label="Administrator\n(External Entity)"];
+
+  System [shape=circle, style="filled", fillcolor="#E8F1EE", penwidth=2.2, width=2.4, label="0.0\nCatering Management\nand Online Booking\nSystem"];
+
+  D1 [shape=record, style="filled", fillcolor="#FFFDF7", penwidth=1.5, label="{D1|CateringDB (SQL Server)}"];
+
+  Customer -> System [label="Service/Menu/Package Request\nBooking Request & Details\nTrack Reference + Email\nContact Inquiry"];
+  System -> Customer [label="Menu, Packages & Services\nBooking Reference & Confirmation\nLive Booking Status\nContact Acknowledgement"];
+
+  Admin -> System [label="Login Credentials\nCatalog CRUD (Menu, Category, Package, Service)\nBooking Status Updates\nMessage Read/Delete"];
+  System -> Admin [label="Dashboard Analytics & Charts\nBooking & Customer Lists\nCSV Export & Printable Sheet\nContact Inbox"];
+
+  System -> D1 [dir=both, label="Read / Write Entities"];
+}

@@ -1,0 +1,41 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam BorderColor #1E3A5F
+skinparam rectangleBorderColor #1E3A5F
+skinparam componentBorderColor #1E3A5F
+skinparam dpi 300
+
+title MVC Request Lifecycle Architecture
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+top to bottom direction
+
+actor "Browser" as Client
+
+rectangle "ASP.NET Core MVC Pipeline" {
+  component "1. Routing & Middleware\n(SecurityHeaders, RateLimiter,\nAuth, AutoValidateAntiforgeryToken)" as Pipeline
+  component "2. Controller\n(BookingController / HomeController /\nAdmin BookingsController)" as Ctrl
+  component "3. ViewModel Binding\n(BookingCreateViewModel /\nBookingFilterViewModel)" as VM
+  component "4. Service Layer\n(IBookingService /\nICatalogService)" as Svc
+  component "5. EF Core\n(ApplicationDbContext)" as Db
+  component "6. Razor View\n(Booking/Create.cshtml /\nConfirmation.cshtml)" as View
+}
+
+Client --> Pipeline : "1. HTTP GET/POST"
+Pipeline --> Ctrl : "2. Dispatch Action"
+Ctrl --> VM : "3. Model Bind & Validate"
+Ctrl --> Svc : "4. Invoke Business Logic"
+Svc --> Db : "5. Query / SaveChangesAsync"
+Db --> Svc : "6. Entities"
+Svc --> Ctrl : "7. Result / ViewModel"
+Ctrl --> View : "8. Render Razor View\n(or PRG Redirect)"
+View --> Client : "9. Encoded HTML Response"
+
+legend bottom
+  Controllers remain thin; business rules and transactions reside in injected services.
+endlegend
+@enduml

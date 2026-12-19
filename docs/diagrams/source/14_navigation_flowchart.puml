@@ -1,0 +1,72 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #1E3A5F
+skinparam ActivityBorderColor #1E3A5F
+skinparam dpi 300
+
+title Application Navigation Flowchart
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+top to bottom direction
+
+rectangle "Public Website" {
+  (Home\n/) as Home
+  (About Us\n/Home/About) as About
+  (Services\n/Home/Services) as Services
+  (Menu\n/Home/Menu) as Menu
+  (Packages\n/Home/Packages) as Packages
+  (Gallery\n/Home/Gallery) as Gallery
+  (Contact\n/Contact) as Contact
+  (Book Event\n/Booking/Create) as Book
+  (Confirmation\n/Booking/Confirmation) as Confirm
+  (Track Booking\n/Booking/Track) as Track
+}
+
+rectangle "Authentication & Admin Area (/Admin)" {
+  (Admin Login\n/Account/Login) as Login
+  (Dashboard\n/Admin) as Dash
+  (Bookings\n/Admin/Bookings) as AdmBook
+  (Booking Details & Print\n/Admin/Bookings/Details) as AdmBookDet
+  (Menu Items\n/Admin/MenuItems) as AdmMenu
+  (Categories\n/Admin/Categories) as AdmCat
+  (Packages\n/Admin/Packages) as AdmPkg
+  (Services\n/Admin/Services) as AdmSvc
+  (Customers & History\n/Admin/Customers) as AdmCust
+  (Messages\n/Admin/Messages) as AdmMsg
+  (Change Password\n/Account/ChangePassword) as ChgPwd
+}
+
+Home --> About
+Home --> Services
+Home --> Menu
+Home --> Packages
+Home --> Gallery
+Home --> Contact
+Home --> Book
+Home --> Track
+Track -[hidden]-> Login
+Home --> Login : "Footer link"
+
+Services --> Book : "Book this"
+Packages --> Book : "Choose package"
+Book --> Confirm : "PRG Redirect"
+Confirm --> Track
+
+Login --> Dash : "Valid Auth"
+Dash --> AdmBook
+Dash --> AdmMenu
+Dash --> AdmCat
+Dash --> AdmPkg
+AdmBook -[hidden]-> AdmSvc
+AdmMenu -[hidden]-> AdmCust
+AdmCat -[hidden]-> AdmMsg
+AdmPkg -[hidden]-> ChgPwd
+Dash --> AdmSvc
+Dash --> AdmCust
+Dash --> AdmMsg
+Dash --> ChgPwd
+AdmBook --> AdmBookDet
+@enduml

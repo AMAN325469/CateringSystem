@@ -1,0 +1,123 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam ArrowColor #1E3A5F
+skinparam ClassBorderColor #1E3A5F
+skinparam dpi 300
+
+title Class Diagram — Models, DbContext, Services & ViewModels
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+top to bottom direction
+skinparam packageStyle rectangle
+
+package "Domain Entities & Enum" {
+  enum BookingStatus {
+    Pending = 0
+    Confirmed = 1
+    Rejected = 2
+    Completed = 3
+  }
+  class Customer {
+    +int CustomerId
+    +string Name
+    +string Email
+    +string Phone
+    +string? Address
+    +DateTime CreatedAt
+  }
+  class Package {
+    +int PackageId
+    +string PackageName
+    +decimal Price
+    +int MinGuests
+    +int MaxGuests
+    +bool IsActive
+  }
+  class Booking {
+    +int BookingId
+    +string BookingReference
+    +int CustomerId
+    +int PackageId
+    +string EventType
+    +DateOnly EventDate
+    +int Guests
+    +BookingStatus Status
+    +byte[] RowVersion
+  }
+  class Category {
+    +int CategoryId
+    +string CategoryName
+  }
+  class MenuItem {
+    +int MenuItemId
+    +int CategoryId
+    +string ItemName
+    +decimal Price
+    +bool IsAvailable
+  }
+  class Admin {
+    +int AdminId
+    +string Username
+    +string Email
+    +string PasswordHash
+    +bool IsActive
+  }
+  class Service {
+    +int ServiceId
+    +string ServiceName
+    +bool IsActive
+  }
+  class ContactMessage {
+    +int MessageId
+    +string Name
+    +string Email
+    +bool IsRead
+  }
+}
+
+package "Data & Services" {
+  class ApplicationDbContext
+  interface IBookingService
+  interface ICatalogService
+  interface ICustomerService
+  interface IContactService
+  interface IAdminAuthService
+  interface IFileUploadService
+  interface IBookingReferenceGenerator
+  class BookingStatusRules <<static>>
+}
+
+package "ViewModels" {
+  class BookingCreateViewModel
+  class BookingConfirmationViewModel
+  class BookingFilterViewModel
+  class LoginViewModel
+}
+
+Customer "1" -- "0..*" Booking
+Package "1" -- "0..*" Booking
+Category "1" -- "0..*" MenuItem
+Booking --> BookingStatus
+
+BookingStatus -[hidden]-> IBookingService
+IBookingService -[hidden]-> ICustomerService
+ICustomerService -[hidden]-> ApplicationDbContext
+ApplicationDbContext -[hidden]-> BookingCreateViewModel
+BookingCreateViewModel -[hidden]-> BookingFilterViewModel
+
+IBookingService ..> ApplicationDbContext
+ICatalogService ..> ApplicationDbContext
+ICatalogService ..> IFileUploadService
+ICustomerService ..> ApplicationDbContext
+IContactService ..> ApplicationDbContext
+IAdminAuthService ..> ApplicationDbContext
+IBookingService ..> IBookingReferenceGenerator
+IBookingService ..> BookingStatusRules
+IBookingService ..> BookingCreateViewModel
+IBookingService ..> BookingConfirmationViewModel
+IBookingService ..> BookingFilterViewModel
+IAdminAuthService ..> LoginViewModel
+@enduml

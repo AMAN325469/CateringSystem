@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam StateBorderColor #1E3A5F
+skinparam dpi 300
+
+title Booking Status Workflow (BookingStatusRules)
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+[*] --> Pending : Customer Submits Booking
+
+state Pending {
+  Pending : Awaiting coordinator review
+}
+
+state Confirmed {
+  Confirmed : Date & package approved
+}
+
+state Rejected {
+  Rejected : Final state (declined/cancelled)
+}
+
+state Completed {
+  Completed : Final state (event catered)
+}
+
+Pending --> Confirmed : Admin approves
+Pending --> Rejected : Admin declines
+Confirmed --> Completed : Event delivered
+Confirmed --> Rejected : Admin cancels
+Rejected --> [*]
+Completed --> [*]
+
+legend bottom
+  All transitions verify RowVersion optimistic concurrency
+  and are enforced by BookingStatusRules.CanTransition().
+endlegend
+@enduml

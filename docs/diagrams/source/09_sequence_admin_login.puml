@@ -1,0 +1,49 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam ParticipantBorderColor #1E3A5F
+skinparam dpi 300
+
+title Sequence Diagram — Admin Authentication, Lockout & Logout
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+actor "Admin Browser" as Browser
+participant "Admin Area\n([Authorize])" as AdminArea
+participant "AccountController" as Acc
+participant "AdminAuthService" as Auth
+participant "IMemoryCache" as Cache
+database "SQL Server\n(Admin)" as Sql
+
+Browser -> AdminArea : GET /Admin (Unauthenticated)
+AdminArea --> Browser : 302 Redirect -> /Account/Login?ReturnUrl=/Admin
+
+Browser -> Acc : POST /Account/Login (LoginViewModel)
+Acc -> Auth : AuthenticateAsync(username, password)
+Auth -> Cache : TryGetValue("admin-lock:{user}")
+alt Locked Out (5 failures in 10 min)
+  Auth --> Acc : IsLockedOut = true
+  Acc --> Browser : 200 OK (Generic Lockout Message)
+else Not Locked
+  Auth -> Sql : SELECT Admin WHERE Username = @u
+  Sql --> Auth : Admin row (or null)
+  Auth -> Auth : PasswordHasher.VerifyHashedPassword()
+  alt Invalid Password or Inactive
+    Auth -> Cache : Increment fail counter (lock at 5)
+    Auth --> Acc : Failed("Invalid username or password.")
+    Acc --> Browser : 200 OK (Generic Error)
+  else Valid Credentials
+    Auth -> Cache : Remove fail/lock keys
+    Auth -> Sql : UPDATE LastLoginAt = SYSUTCDATETIME()
+    Auth --> Acc : Succeeded(Admin)
+    Acc -> Acc : SignInAsync(CookieAuth, HttpOnly, SameSite=Lax)
+    Acc --> Browser : 302 LocalRedirect(ReturnUrl or /Admin)
+  end
+end
+
+Browser -> Acc : POST /Account/Logout
+Acc -> Acc : SignOutAsync(CookieAuth)
+Acc --> Browser : 302 Redirect -> /
+@enduml

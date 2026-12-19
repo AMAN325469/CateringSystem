@@ -1,0 +1,115 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam ArrowColor #1E3A5F
+skinparam EntityBorderColor #1E3A5F
+skinparam dpi 300
+
+title Physical Database Schema — CateringDB (SQL Server)
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+hide circle
+skinparam linetype ortho
+
+entity "Customer" as Customer {
+  PK CustomerId : INT IDENTITY(1,1)
+  --
+  Name : NVARCHAR(100) NOT NULL
+  UQ Email : NVARCHAR(150) NOT NULL [IX_Customer_Email]
+  Phone : NVARCHAR(10) NOT NULL [CK_Customer_Phone]
+  Address : NVARCHAR(300) NULL
+  CreatedAt : DATETIME2(0) DEFAULT SYSUTCDATETIME()
+  --
+  CK_Customer_Email : [Email] LIKE '_%@_%._%'
+}
+
+entity "Package" as Package {
+  PK PackageId : INT IDENTITY(1,1)
+  --
+  UQ PackageName : NVARCHAR(60) NOT NULL [IX_Package_PackageName]
+  Description : NVARCHAR(1000) NOT NULL
+  Price : DECIMAL(10,2) NOT NULL [CK_Package_Price > 0]
+  MinGuests : INT NOT NULL [CK_Package_MinGuests >= 1]
+  MaxGuests : INT NOT NULL [CK_Package_MaxGuests >= MinGuests]
+  IsActive : BIT NOT NULL
+}
+
+entity "Booking" as Booking {
+  PK BookingId : INT IDENTITY(1,1)
+  --
+  UQ BookingReference : NVARCHAR(30) NOT NULL [IX_Booking_BookingReference]
+  FK CustomerId : INT NOT NULL [FK_Booking_Customer_CustomerId]
+  FK PackageId : INT NOT NULL [FK_Booking_Package_PackageId]
+  EventType : NVARCHAR(50) NOT NULL
+  EventDate : DATE NOT NULL [IX_Booking_EventDate]
+  Guests : INT NOT NULL [CK_Booking_Guests 10..5000]
+  Address : NVARCHAR(300) NOT NULL
+  AdditionalRequirements : NVARCHAR(1000) NULL
+  Status : NVARCHAR(20) NOT NULL [CK_Booking_Status]
+  CreatedAt : DATETIME2(0) DEFAULT SYSUTCDATETIME()
+  UpdatedAt : DATETIME2(0) NULL
+  RowVersion : ROWVERSION NOT NULL
+}
+
+entity "Category" as Category {
+  PK CategoryId : INT IDENTITY(1,1)
+  --
+  UQ CategoryName : NVARCHAR(60) NOT NULL [IX_Category_CategoryName]
+}
+
+entity "MenuItem" as MenuItem {
+  PK MenuItemId : INT IDENTITY(1,1)
+  --
+  FK CategoryId : INT NOT NULL [FK_MenuItem_Category_CategoryId]
+  ItemName : NVARCHAR(100) NOT NULL
+  Description : NVARCHAR(500) NULL
+  Price : DECIMAL(10,2) NOT NULL [CK_MenuItem_Price > 0]
+  ImagePath : NVARCHAR(260) NULL
+  IsAvailable : BIT NOT NULL
+  --
+  UQ IX_MenuItem_CategoryId_ItemName
+}
+
+entity "Admin" as Admin {
+  PK AdminId : INT IDENTITY(1,1)
+  --
+  UQ Username : NVARCHAR(50) NOT NULL [IX_Admin_Username]
+  FullName : NVARCHAR(100) NOT NULL
+  UQ Email : NVARCHAR(150) NOT NULL [IX_Admin_Email]
+  PasswordHash : NVARCHAR(256) NOT NULL
+  IsActive : BIT NOT NULL
+  CreatedAt : DATETIME2(0) DEFAULT SYSUTCDATETIME()
+  LastLoginAt : DATETIME2(0) NULL
+  --
+  CK_Admin_Email : [Email] LIKE '_%@_%._%'
+}
+
+entity "Service" as Service {
+  PK ServiceId : INT IDENTITY(1,1)
+  --
+  UQ ServiceName : NVARCHAR(80) NOT NULL [IX_Service_ServiceName]
+  Description : NVARCHAR(500) NOT NULL
+  ImagePath : NVARCHAR(260) NULL
+  IsActive : BIT NOT NULL
+}
+
+entity "ContactMessage" as ContactMessage {
+  PK MessageId : INT IDENTITY(1,1)
+  --
+  Name : NVARCHAR(100) NOT NULL
+  Email : NVARCHAR(150) NOT NULL [CK_ContactMessage_Email]
+  Phone : NVARCHAR(10) NULL [CK_ContactMessage_Phone]
+  Message : NVARCHAR(2000) NOT NULL
+  IsRead : BIT NOT NULL [IX_ContactMessage_IsRead]
+  CreatedAt : DATETIME2(0) DEFAULT SYSUTCDATETIME()
+}
+
+Customer ||--o{ Booking : "ON DELETE NO ACTION"
+Package ||--o{ Booking : "ON DELETE NO ACTION"
+Category ||--o{ MenuItem : "ON DELETE NO ACTION"
+Booking -[hidden]-> Admin
+Booking -[hidden]-> Service
+MenuItem -[hidden]-> ContactMessage
+@enduml

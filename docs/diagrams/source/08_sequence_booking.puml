@@ -1,0 +1,52 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam SequenceBoxBorderColor #1E3A5F
+skinparam ParticipantBorderColor #1E3A5F
+skinparam dpi 300
+
+title Sequence Diagram — Online Event Booking
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+actor "Browser" as Browser
+participant "BookingController" as Ctrl
+participant "BookingService" as Svc
+participant "ApplicationDbContext" as Db
+database "SQL Server\n(CateringDB)" as Sql
+
+Browser -> Ctrl : POST /Booking/Create\n(BookingCreateViewModel + AntiForgery)
+alt Honeypot filled or ModelState invalid
+  Ctrl --> Browser : 200 OK (Create View + Validation Errors)
+else Valid Request
+  Ctrl -> Svc : CreateBookingAsync(model)
+  Svc -> Db : Packages.FirstOrDefaultAsync(PackageId, IsActive)
+  Db -> Sql : SELECT Package
+  Sql --> Db : Package row (or null)
+  alt Package not found or inactive
+    Svc --> Ctrl : Failed("Package not available")
+    Ctrl --> Browser : 200 OK (Create View + Error)
+  else Package Active
+    Svc -> Db : BeginTransactionAsync()
+    Svc -> Db : Customers.FirstOrDefaultAsync(Email)
+    Db -> Sql : SELECT Customer
+    alt New Customer
+      Svc -> Db : Customers.Add(customer)
+    else Returning Customer
+      Svc -> Db : Update Name / Phone
+    end
+    Svc -> Db : SaveChangesAsync()
+    loop Collision check (up to 10x)
+      Svc -> Db : Bookings.AnyAsync(BMC-yyyyMMdd-NNNN)
+    end
+    Svc -> Db : Bookings.Add(Pending Booking)
+    Svc -> Db : SaveChangesAsync()
+    Svc -> Db : CommitTransactionAsync()
+    Db -> Sql : COMMIT
+    Svc --> Ctrl : Succeeded(BookingConfirmationViewModel)
+    Ctrl --> Browser : 302 Redirect -> /Booking/Confirmation?reference=...
+  end
+end
+@enduml

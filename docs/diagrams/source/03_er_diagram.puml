@@ -1,0 +1,111 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #1E3A5F
+skinparam EntityBorderColor #1E3A5F
+skinparam dpi 300
+
+title Entity-Relationship Diagram (CateringDB)
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+hide circle
+skinparam linetype ortho
+
+entity "Customer" as Customer {
+  * **CustomerId** : INT <<PK>>
+  --
+  * Name : NVARCHAR(100)
+  * Email : NVARCHAR(150) <<UQ>>
+  * Phone : NVARCHAR(10)
+  Address : NVARCHAR(300)
+  * CreatedAt : DATETIME2(0)
+}
+
+entity "Package" as Package {
+  * **PackageId** : INT <<PK>>
+  --
+  * PackageName : NVARCHAR(60) <<UQ>>
+  * Description : NVARCHAR(1000)
+  * Price : DECIMAL(10,2)
+  * MinGuests : INT
+  * MaxGuests : INT
+  * IsActive : BIT
+}
+
+entity "Booking" as Booking {
+  * **BookingId** : INT <<PK>>
+  --
+  * BookingReference : NVARCHAR(30) <<UQ>>
+  * CustomerId : INT <<FK>>
+  * PackageId : INT <<FK>>
+  * EventType : NVARCHAR(50)
+  * EventDate : DATE
+  * Guests : INT
+  * Address : NVARCHAR(300)
+  AdditionalRequirements : NVARCHAR(1000)
+  * Status : NVARCHAR(20)
+  * CreatedAt : DATETIME2(0)
+  UpdatedAt : DATETIME2(0)
+  * RowVersion : ROWVERSION
+}
+
+entity "Category" as Category {
+  * **CategoryId** : INT <<PK>>
+  --
+  * CategoryName : NVARCHAR(60) <<UQ>>
+}
+
+entity "MenuItem" as MenuItem {
+  * **MenuItemId** : INT <<PK>>
+  --
+  * CategoryId : INT <<FK>>
+  * ItemName : NVARCHAR(100)
+  Description : NVARCHAR(500)
+  * Price : DECIMAL(10,2)
+  ImagePath : NVARCHAR(260)
+  * IsAvailable : BIT
+}
+
+entity "Admin" as Admin {
+  * **AdminId** : INT <<PK>>
+  --
+  * Username : NVARCHAR(50) <<UQ>>
+  * FullName : NVARCHAR(100)
+  * Email : NVARCHAR(150) <<UQ>>
+  * PasswordHash : NVARCHAR(256)
+  * IsActive : BIT
+  * CreatedAt : DATETIME2(0)
+  LastLoginAt : DATETIME2(0)
+}
+
+entity "Service" as Service {
+  * **ServiceId** : INT <<PK>>
+  --
+  * ServiceName : NVARCHAR(80) <<UQ>>
+  * Description : NVARCHAR(500)
+  ImagePath : NVARCHAR(260)
+  * IsActive : BIT
+}
+
+entity "ContactMessage" as ContactMessage {
+  * **MessageId** : INT <<PK>>
+  --
+  * Name : NVARCHAR(100)
+  * Email : NVARCHAR(150)
+  Phone : NVARCHAR(10)
+  * Message : NVARCHAR(2000)
+  * IsRead : BIT
+  * CreatedAt : DATETIME2(0)
+}
+
+Customer ||--o{ Booking : "places (Restrict)"
+Package ||--o{ Booking : "selected in (Restrict)"
+Category ||--o{ MenuItem : "contains (Restrict)"
+
+legend bottom
+  All 8 tables use singular names and DeleteBehavior.Restrict (ON DELETE NO ACTION).
+  Admin, Service, and ContactMessage are standalone tables with no foreign keys.
+endlegend
+@enduml

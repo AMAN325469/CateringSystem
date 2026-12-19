@@ -1,0 +1,44 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam ActivityBorderColor #1E3A5F
+skinparam PartitionBorderColor #1E3A5F
+skinparam dpi 300
+
+title Activity Diagram — Customer Event Booking
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+|Customer|
+start
+:Browse Packages / Menu;
+:Open Book Event Form (/Booking/Create);
+:Fill Name, Email, Phone, Event Type,\nDate, Guests, Package, Address;
+:View Live Non-Binding Estimate;
+:Submit Form (POST + AntiForgery);
+
+|Web Application|
+:Check Honeypot & Rate Limit;
+if (ModelState Valid & Package Active?) then (no)
+  :Return Form with Inline Validation Errors;
+  |Customer|
+  :Correct Input;
+  detach
+else (yes)
+  |SQL Server|
+  :Begin Transaction;
+  :Find or Create Customer by Email;
+  :Generate Unique BMC-yyyyMMdd-NNNN Reference;
+  :Insert Booking (Status = Pending);
+  :Commit Transaction;
+endif
+
+|Web Application|
+:Redirect (PRG) to /Booking/Confirmation;
+
+|Customer|
+:View & Print Booking Reference;
+stop
+@enduml

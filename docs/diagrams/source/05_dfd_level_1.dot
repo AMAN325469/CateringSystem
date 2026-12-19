@@ -1,0 +1,64 @@
+digraph DFD_Level_1 {
+  rankdir=TB;
+  bgcolor="#FFFFFF";
+  dpi=300;
+  fontname="Segoe UI";
+  node [fontname="Segoe UI", fontsize=12, color="#1E3A5F", fontcolor="#1D2B28"];
+  edge [fontname="Segoe UI", fontsize=10, color="#1E3A5F", fontcolor="#1D2B28"];
+
+  labelloc="t";
+  label=<<b>Data Flow Diagram — Level 1</b><br/><font point-size="10">Catering Management and Online Booking System | MCA Mini Project BMC-353</font>>;
+
+  Customer [shape=box, style="filled", fillcolor="#F6F5F0", penwidth=1.8, label="Customer"];
+  Admin [shape=box, style="filled", fillcolor="#F6F5F0", penwidth=1.8, label="Administrator"];
+
+  P1 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="1.0\nView Services,\nMenu & Packages"];
+  P2 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="2.0\nSubmit Booking\nRequest"];
+  P3 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="3.0\nStore Customer &\nBooking Data"];
+  P4 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="4.0\nAdmin\nAuthentication"];
+  P5 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="5.0\nManage Menu,\nPackages & Services"];
+  P6 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="6.0\nManage Bookings\n& Customers"];
+  P7 [shape=ellipse, style="filled", fillcolor="#E8F1EE", penwidth=1.6, label="7.0\nManage Contact\nMessages"];
+
+  D1 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D1|Admin}"];
+  D2 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D2|Customer}"];
+  D3 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D3|Booking}"];
+  D4 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D4|Category + MenuItem}"];
+  D5 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D5|Package}"];
+  D6 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D6|Service}"];
+  D7 [shape=record, style="filled", fillcolor="#FFFDF7", label="{D7|ContactMessage}"];
+
+  Customer -> P1 [label="Browse / Filter"];
+  P1 -> Customer [label="Catalog Views"];
+  D4 -> P1 [label="Categories & Dishes"];
+  D5 -> P1 [label="Active Packages"];
+  D6 -> P1 [label="Active Services"];
+
+  Customer -> P2 [label="Event & Contact Details"];
+  D5 -> P2 [label="Verify Package"];
+  P2 -> P3 [label="Validated Booking"];
+  P3 -> D2 [label="Find/Create Customer"];
+  P3 -> D3 [label="Insert Pending Booking"];
+  P3 -> Customer [label="Booking Reference"];
+
+  Customer -> P7 [label="Contact Inquiry"];
+  P7 -> D7 [label="Save Message"];
+
+  Admin -> P4 [label="Credentials"];
+  D1 -> P4 [label="Verify PBKDF2 Hash"];
+  P4 -> D1 [label="Update LastLoginAt"];
+  P4 -> Admin [label="Auth Cookie / Lockout"];
+
+  Admin -> P5 [label="CRUD + Image Upload"];
+  P5 -> D4 [dir=both, label="Categories & Dishes"];
+  P5 -> D5 [dir=both, label="Packages"];
+  P5 -> D6 [dir=both, label="Services"];
+
+  Admin -> P6 [label="Filter / Status Update / CSV"];
+  D2 -> P6 [label="Customer History"];
+  P6 -> D3 [dir=both, label="Query & Transition Status"];
+  P6 -> Admin [label="Booking Details / CSV"];
+
+  Admin -> P7 [label="Mark Read / Delete"];
+  D7 -> P7 [dir=both, label="Inbox Messages"];
+}

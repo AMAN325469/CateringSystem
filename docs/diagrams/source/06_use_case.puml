@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam UsecaseBorderColor #1E3A5F
+skinparam ActorBorderColor #1E3A5F
+skinparam RectangleBorderColor #1E3A5F
+skinparam dpi 300
+
+title Use Case Diagram — Catering Management and Online Booking System
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+left to right direction
+
+actor "Customer" as Cust
+actor "Administrator" as Adm
+
+rectangle "Rasoi Royale Catering System" {
+  usecase "Browse Services & Gallery" as UC1
+  usecase "Filter Menu by Category" as UC2
+  usecase "Compare Catering Packages" as UC3
+  usecase "Submit Event Booking" as UC4
+  usecase "View Estimated Amount" as UC5
+  usecase "Track Booking Status" as UC6
+  usecase "Send Contact Inquiry" as UC7
+
+  usecase "Admin Login & Logout" as UC8
+  usecase "View Dashboard & Analytics" as UC9
+  usecase "Manage Bookings & Transitions" as UC10
+  usecase "Export Bookings CSV / Print" as UC11
+  usecase "Manage Menu, Categories & Packages" as UC12
+  usecase "Manage Services" as UC13
+  usecase "View Customer History" as UC14
+  usecase "Manage Contact Messages" as UC15
+  usecase "Change Admin Password" as UC16
+}
+
+Cust --> UC1
+Cust --> UC2
+Cust --> UC3
+Cust --> UC4
+Cust --> UC6
+Cust --> UC7
+UC4 ..> UC5 : <<include>>
+
+Adm --> UC8
+Adm --> UC9
+Adm --> UC10
+Adm --> UC12
+Adm --> UC13
+Adm --> UC14
+Adm --> UC15
+Adm --> UC16
+UC10 <.. UC11 : <<extend>>
+
+note right of UC8
+  All Admin area use cases (UC9–UC16)
+  require prior Admin Login ([Authorize]).
+end note
+@enduml

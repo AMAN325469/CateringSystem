@@ -1,0 +1,53 @@
+@startuml
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #1E3A5F
+skinparam BorderColor #1E3A5F
+skinparam rectangleBorderColor #1E3A5F
+skinparam componentBorderColor #1E3A5F
+skinparam databaseBorderColor #1E3A5F
+skinparam dpi 300
+
+title System Architecture — Catering Management and Online Booking System
+footer Catering Management and Online Booking System | MCA Mini Project BMC-353
+
+top to bottom direction
+
+rectangle "Client Tier (Web Browser)" as Client {
+  component "Public User Browser\n(HTML5, CSS3, Bootstrap 5, site.js)" as PubBrowser
+  component "Admin User Browser\n(Admin Area, Chart.js, admin.js)" as AdmBrowser
+}
+
+rectangle "Application Tier (ASP.NET Core 8.0 MVC)" as AppServer {
+  component "HTTP Security & Middleware Pipeline\n(HSTS, SecurityHeaders, Compression, RateLimiter, Cookie Auth, AntiForgery)" as Middleware
+  component "MVC Controllers & Areas\n(Home, Booking, Contact, Account, Admin Area)" as Controllers
+  component "Razor Views & ViewModels\n(Server + Client Validation)" as Views
+  component "Domain Services (DI)\n(BookingService, CatalogService, CustomerService,\nContactService, AdminAuthService, FileUploadService)" as Services
+  component "EF Core 8.0\n(ApplicationDbContext)" as EFCore
+  folder "Static Files & Uploads\n(wwwroot/lib, images, uploads)" as StaticFiles
+  file "Configuration\n(appsettings.json, User Secrets)" as Config
+}
+
+database "Data Tier (Microsoft SQL Server)" as SqlTier {
+  database "CateringDB\n(8 Tables: Admin, Customer, Category,\nMenuItem, Package, Service, Booking, ContactMessage)" as CateringDB
+}
+
+PubBrowser --> Middleware : HTTPS
+AdmBrowser --> Middleware : HTTPS + Auth Cookie
+Middleware --> Controllers
+Controllers --> Views
+Controllers --> Services
+Services --> EFCore
+EFCore --> CateringDB : Parameterized T-SQL
+Middleware --> StaticFiles : Static Assets
+Config ..> Services : Options / Secrets
+
+legend right
+  |= Tier |= Responsibility |
+  | Client | Responsive UI, client validation, Chart.js |
+  | Application | Auth, rate limiting, business rules, EF Core |
+  | Data | Relational persistence, constraints, RowVersion |
+endlegend
+@enduml
