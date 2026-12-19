@@ -11,8 +11,19 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<BrandOptions>(builder.Configuration.GetSection(BrandOptions.SectionName));
 
+var dbProvider = builder.Configuration["DatabaseProvider"] ?? "SqlServer";
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    if (string.Equals(dbProvider, "Sqlite", StringComparison.OrdinalIgnoreCase))
+    {
+        var sqliteConn = builder.Configuration.GetConnectionString("SqliteConnection") ?? "Data Source=CateringDB.db";
+        options.UseSqlite(sqliteConn);
+    }
+    else
+    {
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+    }
+});
 
 builder.Services.AddMemoryCache();
 
@@ -128,7 +139,11 @@ using (var scope = app.Services.CreateScope())
     var logger = services.GetRequiredService<ILogger<Program>>();
     var db = services.GetRequiredService<ApplicationDbContext>();
 
-    if (db.Database.IsRelational())
+    if (db.Database.IsSqlite())
+    {
+        await db.Database.EnsureCreatedAsync();
+    }
+    else if (db.Database.IsRelational())
     {
         await db.Database.MigrateAsync();
     }

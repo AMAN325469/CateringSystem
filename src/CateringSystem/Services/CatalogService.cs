@@ -25,12 +25,13 @@ public class CatalogService : ICatalogService
             .Take(4)
             .ToListAsync(cancellationToken);
 
-        var packages = await _db.Packages
+        var packages = (await _db.Packages
             .AsNoTracking()
             .Where(p => p.IsActive)
+            .ToListAsync(cancellationToken))
             .OrderBy(p => p.Price)
             .Take(3)
-            .ToListAsync(cancellationToken);
+            .ToList();
 
         var dishes = await _db.MenuItems
             .AsNoTracking()
@@ -56,11 +57,12 @@ public class CatalogService : ICatalogService
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<Package>> GetActivePackagesAsync(CancellationToken cancellationToken = default) =>
-        await _db.Packages
+        (await _db.Packages
             .AsNoTracking()
             .Where(p => p.IsActive)
+            .ToListAsync(cancellationToken))
             .OrderBy(p => p.Price)
-            .ToListAsync(cancellationToken);
+            .ToList();
 
     public async Task<MenuViewModel> GetPublicMenuAsync(int? categoryId, CancellationToken cancellationToken = default)
     {
@@ -264,11 +266,12 @@ public class CatalogService : ICatalogService
 
     // Packages
     public async Task<IReadOnlyList<Package>> GetAllPackagesAsync(CancellationToken cancellationToken = default) =>
-        await _db.Packages
+        (await _db.Packages
             .AsNoTracking()
             .Include(p => p.Bookings)
+            .ToListAsync(cancellationToken))
             .OrderBy(p => p.Price)
-            .ToListAsync(cancellationToken);
+            .ToList();
 
     public async Task<Package?> GetPackageByIdAsync(int packageId, CancellationToken cancellationToken = default) =>
         await _db.Packages.AsNoTracking().FirstOrDefaultAsync(p => p.PackageId == packageId, cancellationToken);

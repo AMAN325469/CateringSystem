@@ -45,10 +45,14 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Customer>(entity =>
         {
+            var phoneCheck = Database.IsSqlite()
+                ? "LENGTH([Phone]) = 10"
+                : "LEN([Phone]) = 10 AND [Phone] NOT LIKE '%[^0-9]%'";
+
             entity.ToTable("Customer", t =>
             {
                 t.HasCheckConstraint("CK_Customer_Email", "[Email] LIKE '_%@_%._%'");
-                t.HasCheckConstraint("CK_Customer_Phone", "LEN([Phone]) = 10 AND [Phone] NOT LIKE '%[^0-9]%'");
+                t.HasCheckConstraint("CK_Customer_Phone", phoneCheck);
             });
 
             entity.HasKey(e => e.CustomerId);
@@ -163,10 +167,14 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ContactMessage>(entity =>
         {
+            var msgPhoneCheck = Database.IsSqlite()
+                ? "[Phone] IS NULL OR LENGTH([Phone]) = 10"
+                : "[Phone] IS NULL OR (LEN([Phone]) = 10 AND [Phone] NOT LIKE '%[^0-9]%')";
+
             entity.ToTable("ContactMessage", t =>
             {
                 t.HasCheckConstraint("CK_ContactMessage_Email", "[Email] LIKE '_%@_%._%'");
-                t.HasCheckConstraint("CK_ContactMessage_Phone", "[Phone] IS NULL OR (LEN([Phone]) = 10 AND [Phone] NOT LIKE '%[^0-9]%')");
+                t.HasCheckConstraint("CK_ContactMessage_Phone", msgPhoneCheck);
             });
 
             entity.HasKey(e => e.MessageId);
@@ -180,5 +188,37 @@ public class ApplicationDbContext : DbContext
         });
 
         SeedData.Apply(modelBuilder);
+
+        if (Database.IsSqlite())
+        {
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            {
+                var createdAt = entityType.FindProperty("CreatedAt");
+                if (createdAt is not null)
+                {
+                    createdAt.SetDefaultValueSql("CURRENT_TIMESTAMP");
+                }
+            }
+
+            modelBuilder.Entity<Booking>()
+                .Property(b => b.RowVersion)
+                .ValueGeneratedNever();
+        }
+    }
+
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        if (Database.IsSqlite())
+        {
+            foreach (var entry in ChangeTracker.Entries<Booking>())
+            {
+                if (entry.State is EntityState.Added or EntityState.Modified)
+                {
+                    entry.Entity.RowVersion = Guid.NewGuid().ToByteArray();
+                }
+            }
+        }
+
+        return base.SaveChangesAsync(cancellationToken);
     }
 }

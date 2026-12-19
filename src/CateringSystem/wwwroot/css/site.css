@@ -265,3 +265,67 @@ textarea:focus-visible {
     background-color: #FFFFFF;
   }
 }
+
+/* UI/UX Polish, Scroll-Reveal & Interactive Motions */
+.rr-navbar {
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.rr-navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(15, 74, 64, 0.08);
+}
+
+.rr-card-img-wrap {
+  overflow: hidden;
+  background-color: var(--rr-green-soft);
+}
+
+.rr-card-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rr-card:hover .rr-card-img {
+  transform: scale(1.06);
+}
+
+.rr-hero-float {
+  animation: rrFloat 6s ease-in-out infinite;
+}
+
+@keyframes rrFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.rr-cta-glow {
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.rr-cta-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(227, 167, 47, 0.42);
+}
+
+.rr-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rr-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-hero-float {
+    animation: none;
+  }
+  .rr-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

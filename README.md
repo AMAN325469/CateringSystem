@@ -36,9 +36,9 @@
 ---
 
 ## 2. Technology Stack
-- **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons, Chart.js (all vendored locally in `wwwroot/lib/`)
+- **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Bootstrap Icons, Chart.js (all vendored locally in `wwwroot/lib/`), custom SVG favicon, scroll-reveal & interactive animations
 - **Backend:** C#, ASP.NET Core 8.0 MVC (Razor Views)
-- **Database & ORM:** Microsoft SQL Server (`CateringDB`), Entity Framework Core 8.0 with Migrations
+- **Database & ORM:** Microsoft SQL Server (`CateringDB`) via Entity Framework Core 8.0 with Migrations *(plus an optional `DatabaseProvider: Sqlite` Development mode in `appsettings.Development.json` for zero-install local preview)*
 
 ---
 
@@ -106,4 +106,4 @@ See [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) for current execution results.
 ---
 
 ## 7. Image & Asset Credits
-All visual illustrations in `src/CateringSystem/wwwroot/images/` are locally generated vector illustrations documented in [`src/CateringSystem/wwwroot/images/CREDITS.md`](src/CateringSystem/wwwroot/images/CREDITS.md).
+All visual assets in `src/CateringSystem/wwwroot/images/` (`.jpg` catering/dish photography and `.svg` illustrations) and `wwwroot/favicon.svg` are documented in [`src/CateringSystem/wwwroot/images/CREDITS.md`](src/CateringSystem/wwwroot/images/CREDITS.md).

@@ -83,3 +83,64 @@
     btn.addEventListener("click", () => window.print());
   });
 });
+
+// Interactive UX Motions: Navbar scroll state, Scroll-Reveal, Animated Counters, and Menu Quick Search
+document.addEventListener("DOMContentLoaded", () => {
+  const navbar = document.querySelector(".rr-navbar");
+  if (navbar) {
+    const onScroll = () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 12);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealEls = document.querySelectorAll(".rr-reveal");
+
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min((idx % 4) * 70, 210)}ms`;
+      observer.observe(el);
+    });
+  }
+
+  // Animated stat counters
+  document.querySelectorAll(".rr-counter").forEach((el) => {
+    const target = parseInt(el.dataset.target || "0", 10);
+    if (!target || prefersReduced) return;
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 35));
+    const timer = setInterval(() => {
+      current = Math.min(target, current + step);
+      el.textContent = current.toLocaleString("en-IN");
+      if (current >= target) clearInterval(timer);
+    }, 22);
+  });
+
+  // Live Menu Quick Search
+  const menuSearch = document.getElementById("menuQuickSearch");
+  if (menuSearch) {
+    const cards = document.querySelectorAll("[data-menu-card]");
+    menuSearch.addEventListener("input", () => {
+      const q = menuSearch.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const text = card.getAttribute("data-dish-name") || "";
+        card.classList.toggle("d-none", q.length > 0 && !text.includes(q));
+      });
+    });
+  }
+});

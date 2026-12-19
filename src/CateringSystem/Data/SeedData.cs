@@ -26,7 +26,7 @@ public static class SeedData
                 ItemName = "Paneer Tikka",
                 Description = "Char-grilled cottage cheese cubes marinated in spiced yogurt, bell peppers, and aromatic herbs.",
                 Price = 180.00m,
-                ImagePath = "/images/menu/paneer-tikka.svg",
+                ImagePath = "/images/menu/paneer-tikka.jpg",
                 IsAvailable = true
             },
             new MenuItem
@@ -46,7 +46,7 @@ public static class SeedData
                 ItemName = "Dal Makhani",
                 Description = "Whole black lentils slow-simmered overnight with tomatoes, butter, and velvety cream.",
                 Price = 210.00m,
-                ImagePath = "/images/menu/dal-makhani.svg",
+                ImagePath = "/images/menu/dal-makhani.jpg",
                 IsAvailable = true
             },
             new MenuItem
@@ -86,7 +86,7 @@ public static class SeedData
                 ItemName = "Veg Biryani",
                 Description = "Long-grain aged basmati rice layered with spiced vegetables, mint, and saffron steam.",
                 Price = 230.00m,
-                ImagePath = "/images/menu/veg-biryani.svg",
+                ImagePath = "/images/menu/veg-biryani.jpg",
                 IsAvailable = true
             },
             new MenuItem
@@ -96,7 +96,7 @@ public static class SeedData
                 ItemName = "Gulab Jamun",
                 Description = "Warm milk-solid dumplings steeped in rose and green-cardamom sugar syrup.",
                 Price = 80.00m,
-                ImagePath = "/images/menu/gulab-jamun.svg",
+                ImagePath = "/images/menu/gulab-jamun.jpg",
                 IsAvailable = true
             },
             new MenuItem
@@ -170,7 +170,7 @@ public static class SeedData
                 ServiceId = 1,
                 ServiceName = "Wedding catering",
                 Description = "Grand multi-course wedding banquets, sangeet dinners, and reception hospitality crafted with royal presentation.",
-                ImagePath = "/images/services/wedding-catering.svg",
+                ImagePath = "/images/services/wedding-catering.jpg",
                 IsActive = true
             },
             new Service
@@ -178,7 +178,7 @@ public static class SeedData
                 ServiceId = 2,
                 ServiceName = "Corporate events",
                 Description = "Punctual, refined buffet and boxed-meal catering for conferences, annual galas, and executive offsites.",
-                ImagePath = "/images/services/corporate-events.svg",
+                ImagePath = "/images/services/corporate-events.jpg",
                 IsActive = true
             },
             new Service
@@ -186,7 +186,7 @@ public static class SeedData
                 ServiceId = 3,
                 ServiceName = "Birthday and house parties",
                 Description = "Warm, customizable menus for milestone birthdays, anniversaries, and intimate home celebrations.",
-                ImagePath = "/images/services/house-parties.svg",
+                ImagePath = "/images/services/house-parties.jpg",
                 IsActive = true
             },
             new Service
@@ -194,7 +194,7 @@ public static class SeedData
                 ServiceId = 4,
                 ServiceName = "Live counters",
                 Description = "Interactive chef-manned chaat, tandoor, dosa, and dessert stations prepared fresh for your guests.",
-                ImagePath = "/images/services/live-counters.svg",
+                ImagePath = "/images/services/live-counters.jpg",
                 IsActive = true
             }
         );

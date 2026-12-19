@@ -35,3 +35,8 @@ Thumbs.db
 
 ## Tools downloaded locally (e.g. plantuml.jar)
 tools/
+
+## Local SQLite Development Database
+*.db
+*.db-shm
+*.db-wal
