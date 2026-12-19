@@ -1,0 +1,77 @@
+@model ContactMessageListViewModel
+@{
+    ViewData["Title"] = "Contact Messages";
+}
+
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Index" class="btn btn-sm @(Model.UnreadOnly != true ? "btn-success" : "btn-outline-secondary")">All Messages</a>
+    <a asp-action="Index" asp-route-unreadOnly="true" class="btn btn-sm @(Model.UnreadOnly == true ? "btn-success" : "btn-outline-secondary")">Unread Only</a>
+</div>
+
+<div class="admin-table-wrap">
+    @if (Model.Messages.Items.Count == 0)
+    {
+        <div class="p-4 text-center text-muted">No contact messages found.</div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Sender</th>
+                    <th>Message</th>
+                    <th>Received (UTC)</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var msg in Model.Messages.Items)
+                {
+                    <tr class="@(!msg.IsRead ? "table-warning bg-opacity-25 fw-semibold" : "")">
+                        <td>
+                            <div>@msg.Name</div>
+                            <small class="text-muted fw-normal">@msg.Email @(string.IsNullOrWhiteSpace(msg.Phone) ? "" : $"| {msg.Phone}")</small>
+                        </td>
+                        <td style="max-width: 420px;">
+                            <div class="fw-normal">@msg.Message</div>
+                        </td>
+                        <td class="text-nowrap fw-normal">@msg.CreatedAt.ToString("dd MMM yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge @(msg.IsRead ? "bg-secondary-subtle text-secondary" : "bg-warning text-dark")">
+                                @(msg.IsRead ? "Read" : "Unread")
+                            </span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <form asp-action="ToggleRead" asp-route-id="@msg.MessageId" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                    @(msg.IsRead ? "Mark Unread" : "Mark Read")
+                                </button>
+                            </form>
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    data-delete-url="@Url.Action("Delete", new { id = msg.MessageId })"
+                                    data-delete-label="message from @msg.Name">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@if (Model.Messages.TotalPages > 1)
+{
+    <nav class="mt-3" aria-label="Messages pagination">
+        <ul class="pagination pagination-sm justify-content-end mb-0">
+            @for (var p = 1; p <= Model.Messages.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.Messages.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-unreadOnly="@Model.UnreadOnly">@p</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

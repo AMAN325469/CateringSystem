@@ -1,0 +1,65 @@
+@model CustomerDetailsViewModel
+@{
+    var c = Model.Customer;
+    ViewData["Title"] = $"Customer — {c.Name}";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Customers
+    </a>
+</div>
+
+<div class="card border shadow-sm p-4 mb-4">
+    <h2 class="h5 mb-3">Customer Profile</h2>
+    <dl class="row mb-0">
+        <dt class="col-sm-3 text-muted">Name</dt>
+        <dd class="col-sm-9 fw-semibold">@c.Name</dd>
+        <dt class="col-sm-3 text-muted">Email</dt>
+        <dd class="col-sm-9">@c.Email</dd>
+        <dt class="col-sm-3 text-muted">Phone</dt>
+        <dd class="col-sm-9">@c.Phone</dd>
+        <dt class="col-sm-3 text-muted">Address</dt>
+        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(c.Address) ? "Not provided" : c.Address)</dd>
+    </dl>
+</div>
+
+<div class="admin-table-wrap p-3">
+    <h2 class="h6 mb-3">Booking History (@Model.Bookings.Count)</h2>
+    @if (Model.Bookings.Count == 0)
+    {
+        <p class="small text-muted mb-0">No bookings recorded for this customer.</p>
+    }
+    else
+    {
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Guests</th>
+                    <th>Package</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model.Bookings)
+                {
+                    <tr>
+                        <td class="font-monospace">@b.BookingReference</td>
+                        <td>@b.EventType</td>
+                        <td>@b.EventDate.ToString("dd MMM yyyy")</td>
+                        <td>@b.Guests</td>
+                        <td>@b.Package?.PackageName</td>
+                        <td><span class="badge badge-status-@b.Status">@b.Status</span></td>
+                        <td class="text-end">
+                            <a asp-controller="Bookings" asp-action="Details" asp-route-id="@b.BookingId" class="btn btn-sm btn-outline-secondary">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

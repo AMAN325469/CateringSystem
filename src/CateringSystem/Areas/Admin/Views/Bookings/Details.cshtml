@@ -1,0 +1,108 @@
+@model BookingDetailsViewModel
+@{
+    var b = Model.Booking;
+    ViewData["Title"] = $"Booking {b.BookingReference}";
+    var rowVersionBase64 = Convert.ToBase64String(b.RowVersion);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to Bookings
+    </a>
+    <a asp-action="Print" asp-route-id="@b.BookingId" class="btn btn-sm btn-outline-dark">
+        <i class="bi bi-printer me-1" aria-hidden="true"></i>Printable View
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border shadow-sm p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0 font-monospace">@b.BookingReference</h2>
+                <span class="badge badge-status-@b.Status fs-6">@b.Status</span>
+            </div>
+
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-muted">Customer Name</dt>
+                <dd class="col-sm-8 fw-semibold">
+                    @b.Customer?.Name
+                    @if (b.Customer is not null)
+                    {
+                        <a class="ms-2 small" asp-controller="Customers" asp-action="Details" asp-route-id="@b.Customer.CustomerId">View History</a>
+                    }
+                </dd>
+
+                <dt class="col-sm-4 text-muted">Email</dt>
+                <dd class="col-sm-8">@b.Customer?.Email</dd>
+
+                <dt class="col-sm-4 text-muted">Phone</dt>
+                <dd class="col-sm-8">@b.Customer?.Phone</dd>
+
+                <dt class="col-sm-4 text-muted">Event Type</dt>
+                <dd class="col-sm-8">@b.EventType</dd>
+
+                <dt class="col-sm-4 text-muted">Event Date</dt>
+                <dd class="col-sm-8">@b.EventDate.ToString("dd MMM yyyy")</dd>
+
+                <dt class="col-sm-4 text-muted">Guests</dt>
+                <dd class="col-sm-8">@b.Guests</dd>
+
+                <dt class="col-sm-4 text-muted">Package</dt>
+                <dd class="col-sm-8">@b.Package?.PackageName (₹@b.Package?.Price.ToString("N0") / plate)</dd>
+
+                <dt class="col-sm-4 text-muted">Estimated Amount</dt>
+                <dd class="col-sm-8 fw-bold text-success">₹@Model.EstimatedAmount.ToString("N2")</dd>
+
+                <dt class="col-sm-4 text-muted">Event Venue</dt>
+                <dd class="col-sm-8">@b.Address</dd>
+
+                <dt class="col-sm-4 text-muted">Additional Notes</dt>
+                <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(b.AdditionalRequirements) ? "None" : b.AdditionalRequirements)</dd>
+
+                <dt class="col-sm-4 text-muted">Submitted At (UTC)</dt>
+                <dd class="col-sm-8">@b.CreatedAt.ToString("dd MMM yyyy HH:mm")</dd>
+
+                @if (b.UpdatedAt.HasValue)
+                {
+                    <dt class="col-sm-4 text-muted">Last Updated (UTC)</dt>
+                    <dd class="col-sm-8">@b.UpdatedAt.Value.ToString("dd MMM yyyy HH:mm")</dd>
+                }
+            </dl>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border shadow-sm p-4">
+            <h2 class="h5 mb-3">Status Workflow</h2>
+            @if (Model.AllowedNextStatuses.Count == 0)
+            {
+                <p class="small text-muted mb-0">
+                    This booking is in a final state (<strong>@b.Status</strong>) and cannot be transitioned further.
+                </p>
+            }
+            else
+            {
+                <p class="small text-muted mb-3">Select the next valid status for this booking:</p>
+                <div class="d-grid gap-2">
+                    @foreach (var next in Model.AllowedNextStatuses)
+                    {
+                        var btnClass = next switch
+                        {
+                            BookingStatus.Confirmed => "btn-success",
+                            BookingStatus.Completed => "btn-primary",
+                            BookingStatus.Rejected => "btn-outline-danger",
+                            _ => "btn-secondary"
+                        };
+                        <form asp-action="UpdateStatus" asp-route-id="@b.BookingId" method="post">
+                            <input type="hidden" name="newStatus" value="@next" />
+                            <input type="hidden" name="rowVersion" value="@rowVersionBase64" />
+                            <button type="submit" class="btn @btnClass w-100">
+                                Mark as @next
+                            </button>
+                        </form>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

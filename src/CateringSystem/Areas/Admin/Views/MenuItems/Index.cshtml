@@ -1,0 +1,81 @@
+@model IReadOnlyList<MenuItem>
+@{
+    ViewData["Title"] = "Menu Items";
+    var categories = ViewBag.Categories as IReadOnlyList<Category> ?? Array.Empty<Category>();
+    int? selectedCategoryId = ViewBag.SelectedCategoryId as int?;
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <form method="get" class="d-flex gap-2 align-items-center">
+        <label for="categoryId" class="small fw-semibold mb-0">Category:</label>
+        <select id="categoryId" name="categoryId" class="form-select form-select-sm" style="width: 220px;">
+            <option value="">All Categories</option>
+            @foreach (var cat in categories)
+            {
+                <option value="@cat.CategoryId" selected="@(selectedCategoryId == cat.CategoryId)">@cat.CategoryName</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Filter</button>
+    </form>
+
+    <a asp-action="Create" class="btn btn-sm btn-success">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Menu Item
+    </a>
+</div>
+
+<div class="admin-table-wrap">
+    @if (Model.Count == 0)
+    {
+        <div class="p-4 text-center text-muted">No menu items found.</div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Dish</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="@(string.IsNullOrWhiteSpace(item.ImagePath) ? "/images/menu/fallback.svg" : item.ImagePath)"
+                                     alt="@item.ItemName"
+                                     width="44" height="32" class="rounded object-fit-cover border" />
+                                <div>
+                                    <div class="fw-semibold">@item.ItemName</div>
+                                    <small class="text-muted">@item.Description</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@item.Category?.CategoryName</td>
+                        <td>₹@item.Price.ToString("N2")</td>
+                        <td>
+                            <form asp-action="ToggleAvailability" asp-route-id="@item.MenuItemId" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm @(item.IsAvailable ? "btn-outline-success" : "btn-outline-secondary")">
+                                    @(item.IsAvailable ? "Available" : "Unavailable")
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@item.MenuItemId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    data-delete-url="@Url.Action("Delete", new { id = item.MenuItemId })"
+                                    data-delete-label="@item.ItemName">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

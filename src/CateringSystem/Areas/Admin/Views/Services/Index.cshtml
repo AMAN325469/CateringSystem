@@ -1,0 +1,62 @@
+@model IReadOnlyList<Service>
+@{
+    ViewData["Title"] = "Services";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="small text-muted mb-0">Manage catering service offerings displayed on the public website.</p>
+    <a asp-action="Create" class="btn btn-sm btn-success">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Service
+    </a>
+</div>
+
+<div class="admin-table-wrap">
+    @if (Model.Count == 0)
+    {
+        <div class="p-4 text-center text-muted">No services found.</div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="@(string.IsNullOrWhiteSpace(s.ImagePath) ? "/images/services/fallback.svg" : s.ImagePath)"
+                                     alt="@s.ServiceName"
+                                     width="48" height="34" class="rounded object-fit-cover border" />
+                                <div>
+                                    <div class="fw-semibold">@s.ServiceName</div>
+                                    <small class="text-muted">@s.Description</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge @(s.IsActive ? "bg-success-subtle text-success" : "bg-secondary-subtle text-secondary")">
+                                @(s.IsActive ? "Active" : "Inactive")
+                            </span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@s.ServiceId" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    data-delete-url="@Url.Action("Delete", new { id = s.ServiceId })"
+                                    data-delete-label="@s.ServiceName">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

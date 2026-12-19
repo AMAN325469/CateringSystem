@@ -1,0 +1,46 @@
+@model BookingDetailsViewModel
+@inject Microsoft.Extensions.Options.IOptions<BrandOptions> BrandConfig
+@{
+    var b = Model.Booking;
+    var brand = BrandConfig.Value;
+    ViewData["Title"] = $"Print Booking {b.BookingReference}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 no-print">
+    <a asp-action="Details" asp-route-id="@b.BookingId" class="btn btn-sm btn-outline-secondary">Back to Details</a>
+    <button type="button" class="btn btn-sm btn-dark" data-print-page="true">
+        <i class="bi bi-printer me-1" aria-hidden="true"></i>Print Sheet
+    </button>
+</div>
+
+<div class="card border p-4 p-md-5 bg-white">
+    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-4">
+        <div>
+            <h2 class="h4 mb-1">@brand.Name</h2>
+            <div class="small text-muted">@brand.Address | @brand.Phone</div>
+        </div>
+        <div class="text-end">
+            <div class="small text-muted">Booking Reference</div>
+            <div class="h5 font-monospace mb-0">@b.BookingReference</div>
+        </div>
+    </div>
+
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Status</dt>
+        <dd class="col-sm-8 fw-bold">@b.Status</dd>
+        <dt class="col-sm-4">Customer</dt>
+        <dd class="col-sm-8">@b.Customer?.Name (@b.Customer?.Phone, @b.Customer?.Email)</dd>
+        <dt class="col-sm-4">Event Type &amp; Date</dt>
+        <dd class="col-sm-8">@b.EventType — @b.EventDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-4">Guests</dt>
+        <dd class="col-sm-8">@b.Guests</dd>
+        <dt class="col-sm-4">Package</dt>
+        <dd class="col-sm-8">@b.Package?.PackageName (₹@b.Package?.Price.ToString("N0") / plate)</dd>
+        <dt class="col-sm-4">Estimated Total</dt>
+        <dd class="col-sm-8 fw-bold">₹@Model.EstimatedAmount.ToString("N2")</dd>
+        <dt class="col-sm-4">Event Venue</dt>
+        <dd class="col-sm-8">@b.Address</dd>
+        <dt class="col-sm-4">Notes</dt>
+        <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(b.AdditionalRequirements) ? "None" : b.AdditionalRequirements)</dd>
+    </dl>
+</div>

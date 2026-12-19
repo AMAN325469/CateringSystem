@@ -1,0 +1,56 @@
+@model PackageFormViewModel
+@{
+    var isEdit = Model.PackageId > 0;
+    ViewData["Title"] = isEdit ? "Edit Package" : "Add Package";
+}
+
+<div class="card border shadow-sm p-4" style="max-width: 640px;">
+    <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" novalidate>
+        <input type="hidden" asp-for="PackageId" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="PackageName" class="form-label fw-semibold"></label>
+            <input asp-for="PackageName" class="form-control" />
+            <span asp-validation-for="PackageName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label fw-semibold"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label asp-for="Price" class="form-label fw-semibold"></label>
+                <input asp-for="Price" class="form-control" type="number" step="0.01" min="1" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="MinGuests" class="form-label fw-semibold"></label>
+                <input asp-for="MinGuests" class="form-control" type="number" min="1" />
+                <span asp-validation-for="MinGuests" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="MaxGuests" class="form-label fw-semibold"></label>
+                <input asp-for="MaxGuests" class="form-control" type="number" min="1" />
+                <span asp-validation-for="MaxGuests" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label fw-semibold"></label>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Save Package</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
