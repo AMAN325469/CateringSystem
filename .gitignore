@@ -1,0 +1,37 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+publish/
+artifacts/
+
+## User secrets & local environment
+secrets.json
+*.secrets.json
+.env
+.env.*
+
+## Uploaded runtime files (keep folder structure)
+src/CateringSystem/wwwroot/uploads/*
+!src/CateringSystem/wwwroot/uploads/.gitkeep
+!src/CateringSystem/wwwroot/uploads/menu/.gitkeep
+!src/CateringSystem/wwwroot/uploads/services/.gitkeep
+
+## Logs & temporary files
+logs/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+
+## Tools downloaded locally (e.g. plantuml.jar)
+tools/

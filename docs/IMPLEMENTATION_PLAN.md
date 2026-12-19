@@ -1,0 +1,19 @@
+# Implementation Plan — Catering Management and Online Booking System (MCA BMC-353)
+
+## Overview
+Build the complete, runnable, demo-ready **Rasoi Royale Catering** (`CateringSystem`) ASP.NET Core MVC application with SQL Server and Entity Framework Core, including full public website, booking workflow, admin panel, security hardening, unit/integration/E2E tests, 14 architectural/UML/DFD/ERD diagrams, screenshots, and academic documentation.
+
+## Phases & Gates
+
+| Phase | Scope | Quality Gate |
+|---|---|---|
+| **1. Pre-flight & Skeleton** | Environment setup (.NET 8 SDK, SQL Server/LocalDB, Graphviz, PlantUML), `git init`, `.gitignore`, `.editorconfig`, `CateringSystem.sln`, `CateringSystem` MVC project, `CateringSystem.Tests` xUnit project. | `dotnet build` succeeds. |
+| **2. Database Layer** | 8 entities + `BookingStatus` enum, `ApplicationDbContext` (constraints, indexes, `DeleteBehavior.Restrict`, `RowVersion`), `SeedData` (`HasData`), `DbSeeder` (admin PBKDF2 + Prod guard), `DemoDataSeeder`, initial EF Core migration, `database/CateringDB.sql`, `CateringDB_Queries.sql`, `CateringDB_Backup_Restore.sql`, schema parity check. | Migration applies; SQL-script DB schema matches migration DB schema. |
+| **3. Services & Security** | Service interfaces & implementations (`BookingService`, `CatalogService`, `CustomerService`, `ContactService`, `AdminAuthService`, `FileUploadService`, `BookingReferenceGenerator`, `BookingStatusRules`), ViewModels, global anti-forgery, CSP & security headers, rate limiting, `appsettings.json` options. | Unit tests for services, validators, CSV escaping, upload validation, and status rules pass. |
+| **4. Public Website & Booking** | `HomeController` (Home, About, Services, Menu, Packages, Gallery, Error/404/403), `BookingController` (Create with live estimate & guest advisory, Confirmation, Track), `ContactController`, `robots.txt`, `sitemap.xml`, `/health`. | Booking saved in SQL Server and verified in DB; public routes work. |
+| **5. Admin Auth & Admin Area** | `AccountController` (Login with lockout, Logout, AccessDenied, ChangePassword), `Areas/Admin` (Dashboard with Chart.js & upcoming events, Bookings CRUD/paging/sort/filter/CSV/print/RowVersion transitions, MenuItems, Categories, Packages, Services, Customers + history, ContactMessages). | Every admin page reachable and working; auth & lockout verified. |
+| **6. Design Polish & Assets** | Custom design system (`#0F4A40`, `#E3A72F`, `#B5341F`, `#F6F5F0`, `#1D2B28`), vendored Bootstrap 5, Bootstrap Icons, Chart.js, local serif/sans fonts, optimized food photography/illustrations + `CREDITS.md`, responsive 360–1440 px, accessibility & SEO. | Visual check at 375, 768, 1280 px; `dotnet build -warnaserror` & `dotnet format --verify-no-changes`. |
+| **7. Testing & Verification** | xUnit unit tests, SQL Server integration tests (`CateringDB_Test`), browser E2E tests (public, booking, admin, persistence after restart, keyboard-only pass). | `docs/TEST_REPORT.md` complete with real results. |
+| **8. Diagrams** | 14 diagrams in `docs/diagrams/source/`, `svg/`, `png/` (12 PlantUML + 2 Graphviz DOT DFDs), visually inspected & fixed, plus `docs/diagrams/README.md`. | All 14 PNGs inspected; no overlaps/clipping; consistent with code. |
+| **9. Documentation & Screenshots** | Capture desktop (1280 px) & mobile (375 px) screenshots in `docs/screenshots/`, write `README.md`, `DATABASE_GUIDE.md`, `SECURITY_NOTES.md`, `USER_MANUAL.md`, `DEMO_SCRIPT.md`, `VIVA_QA.md`, `REPORT_AND_PPT_GUIDE.md`, `scripts/setup.ps1`, `setup.sh`, `run-tests.ps1`. | All docs complete, no placeholders, real screenshots embedded. |
+| **10. Final Audit & Release** | Secret scan, Definition of Done checklist in `docs/PROGRESS.md`, final commit, `git tag v1.0`. | All DoD items verified and ticked. |
