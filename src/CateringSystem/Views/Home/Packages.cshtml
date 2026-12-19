@@ -1,0 +1,52 @@
+@model IReadOnlyList<Package>
+@{
+    ViewData["Title"] = "Packages";
+}
+
+<section class="rr-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="rr-kicker text-success">Per-Plate Tiers</span>
+            <h1>Catering Packages</h1>
+            <p class="text-muted mx-auto" style="max-width: 640px;">
+                Transparent per-plate pricing with curated course inclusions. Select any package below to pre-fill your event booking form.
+            </p>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <div class="alert alert-info text-center">No active packages are currently available.</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var pkg in Model)
+                {
+                    var inclusions = pkg.Description.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                    <div class="col-md-4">
+                        <article class="rr-card h-100 p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h2 class="h4 mb-0">@pkg.PackageName</h2>
+                                <span class="badge rr-badge-saffron">@pkg.MinGuests–@pkg.MaxGuests guests</span>
+                            </div>
+                            <div class="rr-price-tag mb-3">
+                                ₹@pkg.Price.ToString("N0") <small class="fs-6 fw-normal text-muted">/ plate</small>
+                            </div>
+                            <hr class="my-2" />
+                            <ul class="list-unstyled small d-grid gap-2 my-3 flex-grow-1">
+                                @foreach (var inc in inclusions)
+                                {
+                                    <li><i class="bi bi-check2-circle text-success me-2" aria-hidden="true"></i>@inc</li>
+                                }
+                            </ul>
+                            <a class="btn btn-rr-primary w-100"
+                               asp-controller="Booking" asp-action="Create" asp-route-packageId="@pkg.PackageId">
+                                Choose package
+                            </a>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

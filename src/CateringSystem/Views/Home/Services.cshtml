@@ -1,0 +1,45 @@
+@model IReadOnlyList<Service>
+@{
+    ViewData["Title"] = "Services";
+}
+
+<section class="rr-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="rr-kicker text-success">Hospitality Formats</span>
+            <h1>Our Catering Services</h1>
+            <p class="text-muted mx-auto" style="max-width: 620px;">
+                Every occasion has its own rhythm. Explore our specialized catering formats designed for weddings,
+                corporate gatherings, private celebrations, and interactive live stations.
+            </p>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <div class="alert alert-info">No active services are currently listed. Please contact us for custom arrangements.</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var service in Model)
+                {
+                    <div class="col-md-6">
+                        <article class="rr-card h-100 d-flex flex-column">
+                            <img src="@(string.IsNullOrWhiteSpace(service.ImagePath) ? "/images/services/fallback.svg" : service.ImagePath)"
+                                 alt="@service.ServiceName"
+                                 class="rr-card-img"
+                                 loading="lazy" />
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <h2 class="h4 mb-2">@service.ServiceName</h2>
+                                <p class="text-muted flex-grow-1 mb-3">@service.Description</p>
+                                <a class="btn btn-rr-primary align-self-start" asp-controller="Booking" asp-action="Create">
+                                    <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>Book this
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

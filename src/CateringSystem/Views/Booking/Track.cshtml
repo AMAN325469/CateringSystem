@@ -1,0 +1,81 @@
+@model BookingTrackViewModel
+@{
+    ViewData["Title"] = "Track Booking";
+}
+
+<section class="rr-section">
+    <div class="container" style="max-width: 720px;">
+        <div class="rr-card p-4 p-md-5 mb-4">
+            <span class="rr-kicker text-success">Reservation Lookup</span>
+            <h1 class="h2 mb-2">Track Your Booking Status</h1>
+            <p class="text-muted mb-4">
+                Enter your booking reference and the email address used when submitting the booking.
+            </p>
+
+            <form asp-controller="Booking" asp-action="Track" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="BookingReference" class="form-label fw-semibold"></label>
+                        <input asp-for="BookingReference" class="form-control" placeholder="e.g. BMC-20261219-1001" />
+                        <span asp-validation-for="BookingReference" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" type="email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-rr-primary">
+                        <i class="bi bi-search me-1" aria-hidden="true"></i>Check Status
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        @if (Model.Searched)
+        {
+            if (Model.Result is null)
+            {
+                <div class="alert alert-warning" role="status">
+                    No matching booking was found for that reference and email combination. Please verify both fields and try again.
+                </div>
+            }
+            else
+            {
+                var statusClass = Model.Result.Status switch
+                {
+                    BookingStatus.Confirmed => "bg-success",
+                    BookingStatus.Rejected => "bg-danger",
+                    BookingStatus.Completed => "bg-primary",
+                    _ => "bg-warning text-dark"
+                };
+                <div class="rr-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h2 class="h4 mb-0 font-monospace">@Model.Result.BookingReference</h2>
+                        <span class="badge @statusClass fs-6">@Model.Result.Status</span>
+                    </div>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Event Type</dt>
+                        <dd class="col-sm-8">@Model.Result.EventType</dd>
+                        <dt class="col-sm-4 text-muted">Event Date</dt>
+                        <dd class="col-sm-8">@Model.Result.EventDate.ToString("dd MMM yyyy")</dd>
+                        <dt class="col-sm-4 text-muted">Guests</dt>
+                        <dd class="col-sm-8">@Model.Result.Guests</dd>
+                        <dt class="col-sm-4 text-muted">Package</dt>
+                        <dd class="col-sm-8">@Model.Result.PackageName (₹@Model.Result.PricePerPlate.ToString("N0") / plate)</dd>
+                        <dt class="col-sm-4 text-muted">Estimated Amount</dt>
+                        <dd class="col-sm-8 fw-bold">₹@Model.Result.EstimatedAmount.ToString("N2")</dd>
+                    </dl>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

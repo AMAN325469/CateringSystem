@@ -1,0 +1,68 @@
+@model MenuViewModel
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<section class="rr-section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="rr-kicker text-success">Culinary Selection</span>
+            <h1>Our Catering Menu</h1>
+            <p class="text-muted mx-auto" style="max-width: 620px;">
+                Filter by course to explore our signature starters, slow-simmered mains, tandoori breads, desserts, and beverages.
+            </p>
+        </div>
+
+        <ul class="nav nav-pills justify-content-center gap-2 mb-5" role="navigation" aria-label="Menu categories">
+            <li class="nav-item">
+                <a class="nav-link @(Model.SelectedCategoryId is null ? "active bg-success text-white" : "border bg-white text-dark")"
+                   asp-controller="Home" asp-action="Menu">All Dishes</a>
+            </li>
+            @foreach (var cat in Model.Categories)
+            {
+                var active = Model.SelectedCategoryId == cat.CategoryId;
+                <li class="nav-item">
+                    <a class="nav-link @(active ? "active bg-success text-white" : "border bg-white text-dark")"
+                       asp-controller="Home" asp-action="Menu" asp-route-categoryId="@cat.CategoryId">
+                        @cat.CategoryName
+                    </a>
+                </li>
+            }
+        </ul>
+
+        @if (Model.Items.Count == 0)
+        {
+            <div class="alert alert-info text-center">No menu items found in this category.</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="col-sm-6 col-lg-4">
+                        <article class="rr-card h-100 d-flex flex-column">
+                            <img src="@(string.IsNullOrWhiteSpace(item.ImagePath) ? "/images/menu/fallback.svg" : item.ImagePath)"
+                                 alt="@item.ItemName"
+                                 class="rr-card-img"
+                                 loading="lazy" />
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                    <h2 class="h5 mb-0">@item.ItemName</h2>
+                                    <span class="badge @(item.IsAvailable ? "bg-success-subtle text-success border border-success-subtle" : "bg-secondary-subtle text-secondary")">
+                                        @(item.IsAvailable ? "Available" : "Seasonal")
+                                    </span>
+                                </div>
+                                <small class="text-muted mb-2">@item.Category?.CategoryName</small>
+                                <p class="small text-muted flex-grow-1 mb-3">@item.Description</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="rr-price-tag fs-5">₹@item.Price.ToString("N0")</span>
+                                    <small class="text-muted">per portion</small>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,141 @@
+@model BookingCreateViewModel
+@{
+    ViewData["Title"] = "Book an Event";
+}
+
+<section class="rr-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="rr-card p-4 p-md-5">
+                    <span class="rr-kicker text-success">Online Reservation</span>
+                    <h1 class="h2 mb-2">Book Your Event Catering</h1>
+                    <p class="text-muted mb-4">
+                        Complete the details below to submit a booking request. You will receive an instant booking reference to track approval.
+                    </p>
+
+                    <form asp-controller="Booking" asp-action="Create" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="rr-hp-field" aria-hidden="true">
+                            <label asp-for="Website">Leave blank</label>
+                            <input asp-for="Website" tabindex="-1" autocomplete="off" />
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label fw-semibold"></label>
+                                <input asp-for="Name" class="form-control" autocomplete="name" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold"></label>
+                                <input asp-for="Email" class="form-control" type="email" autocomplete="email" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label fw-semibold"></label>
+                                <input asp-for="Phone" class="form-control" type="tel" maxlength="10" placeholder="10-digit mobile number" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="EventType" class="form-label fw-semibold"></label>
+                                <select asp-for="EventType" class="form-select">
+                                    <option value="">-- Select Event Type --</option>
+                                    @foreach (var type in BookingCreateViewModel.AllowedEventTypes)
+                                    {
+                                        <option value="@type">@type</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="EventType" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="EventDate" class="form-label fw-semibold"></label>
+                                <input asp-for="EventDate" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="EventDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Guests" class="form-label fw-semibold"></label>
+                                <input asp-for="Guests" class="form-control" type="number" min="10" max="5000" />
+                                <span asp-validation-for="Guests" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="PackageId" class="form-label fw-semibold"></label>
+                                <select asp-for="PackageId" class="form-select">
+                                    <option value="">-- Select Catering Package --</option>
+                                    @foreach (var pkg in Model.AvailablePackages)
+                                    {
+                                        <option value="@pkg.PackageId"
+                                                data-price="@pkg.Price"
+                                                data-min="@pkg.MinGuests"
+                                                data-max="@pkg.MaxGuests"
+                                                data-name="@pkg.PackageName">
+                                            @pkg.PackageName — ₹@pkg.Price.ToString("N0") / plate (Ideal for @pkg.MinGuests–@pkg.MaxGuests guests)
+                                        </option>
+                                    }
+                                </select>
+                                <span asp-validation-for="PackageId" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <div id="booking-guest-advisory" class="alert alert-warning d-none mb-0" role="status"></div>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label fw-semibold"></label>
+                                <textarea asp-for="Address" class="form-control" rows="2" placeholder="Banquet hall, street, landmark, city"></textarea>
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="AdditionalRequirements" class="form-label fw-semibold"></label>
+                                <textarea asp-for="AdditionalRequirements" class="form-control" rows="3" placeholder="Dietary notes, Jain counter, live station preferences, serving time..."></textarea>
+                                <span asp-validation-for="AdditionalRequirements" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div id="booking-estimate-box" class="alert alert-success mt-4 d-none" aria-live="polite">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <div class="fw-bold">Estimated Amount</div>
+                                    <small id="booking-estimate-details" class="d-block"></small>
+                                </div>
+                                <div id="booking-estimate-amount" class="fs-4 fw-bold"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-3">
+                            <button type="submit" class="btn btn-rr-primary btn-lg">
+                                <i class="bi bi-check2-circle me-2" aria-hidden="true"></i>Submit Booking Request
+                            </button>
+                            <a asp-controller="Home" asp-action="Packages" class="btn btn-rr-outline btn-lg">Compare Packages</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="rr-card p-4 mb-4">
+                    <h2 class="h5 mb-3">Booking Guidelines</h2>
+                    <ul class="small text-muted d-grid gap-2 mb-0 ps-3">
+                        <li>Minimum guest count is <strong>10</strong>; maximum is <strong>5,000</strong>.</li>
+                        <li>All new bookings start in <strong>Pending</strong> status while our coordinator verifies venue logistics.</li>
+                        <li>The displayed total is a non-binding estimate based on package price per plate.</li>
+                        <li>Save your booking reference (<code>BMC-YYYYMMDD-XXXX</code>) to track status anytime.</li>
+                    </ul>
+                </div>
+                <div class="rr-card p-4">
+                    <h2 class="h5 mb-2">Already Booked?</h2>
+                    <p class="small text-muted mb-3">Check the live approval status of an existing reservation.</p>
+                    <a class="btn btn-rr-outline w-100" asp-controller="Booking" asp-action="Track">
+                        <i class="bi bi-search me-1" aria-hidden="true"></i>Track Your Booking
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,95 @@
+@model ContactViewModel
+@inject Microsoft.Extensions.Options.IOptions<BrandOptions> BrandConfig
+@{
+    ViewData["Title"] = "Contact Us";
+    var brand = BrandConfig.Value;
+}
+
+<section class="rr-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="rr-card p-4 p-md-5">
+                    <span class="rr-kicker text-success">Get In Touch</span>
+                    <h1 class="h2 mb-2">Contact @brand.Name</h1>
+                    <p class="text-muted mb-4">
+                        Have questions about custom menus, tasting sessions, or venue logistics? Send us a message below.
+                    </p>
+
+                    @if (TempData["ContactSuccess"] is string successMsg)
+                    {
+                        <div class="alert alert-success" role="status">
+                            <i class="bi bi-check-circle me-2" aria-hidden="true"></i>@successMsg
+                        </div>
+                    }
+
+                    <form asp-controller="Contact" asp-action="Index" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="rr-hp-field" aria-hidden="true">
+                            <label asp-for="Website">Leave blank</label>
+                            <input asp-for="Website" tabindex="-1" autocomplete="off" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" class="form-control" type="email" autocomplete="email" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label fw-semibold"></label>
+                            <input asp-for="Phone" class="form-control" type="tel" maxlength="10" placeholder="Optional 10-digit number" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Message" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-rr-primary btn-lg">
+                            <i class="bi bi-send me-2" aria-hidden="true"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="rr-card p-4 h-100">
+                    <h2 class="h4 mb-3">Kitchen &amp; Office Details</h2>
+                    <dl class="d-grid gap-3 mb-4">
+                        <div>
+                            <dt class="small text-uppercase text-muted">Address</dt>
+                            <dd class="mb-0"><i class="bi bi-geo-alt text-success me-2" aria-hidden="true"></i>@brand.Address</dd>
+                        </div>
+                        <div>
+                            <dt class="small text-uppercase text-muted">Phone</dt>
+                            <dd class="mb-0"><i class="bi bi-telephone text-success me-2" aria-hidden="true"></i>@brand.Phone</dd>
+                        </div>
+                        <div>
+                            <dt class="small text-uppercase text-muted">Email</dt>
+                            <dd class="mb-0"><i class="bi bi-envelope text-success me-2" aria-hidden="true"></i>@brand.Email</dd>
+                        </div>
+                        <div>
+                            <dt class="small text-uppercase text-muted">Consultation Hours</dt>
+                            <dd class="mb-0"><i class="bi bi-clock text-success me-2" aria-hidden="true"></i>Monday – Sunday, 9:00 AM – 8:00 PM</dd>
+                        </div>
+                    </dl>
+                    <hr />
+                    <p class="small text-muted mb-0">
+                        Ready to reserve a date? Use our <a asp-controller="Booking" asp-action="Create">online booking form</a> for instant reference generation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,53 @@
+@model BookingConfirmationViewModel
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<section class="rr-section">
+    <div class="container" style="max-width: 720px;">
+        <div class="rr-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <i class="bi bi-check-circle-fill text-success fs-1" aria-hidden="true"></i>
+                <h1 class="h2 mt-2 mb-1">Booking Request Received</h1>
+                <p class="text-muted mb-0">Keep your booking reference handy to track status updates.</p>
+            </div>
+
+            <div class="p-3 bg-light border rounded text-center mb-4">
+                <div class="small text-uppercase text-muted fw-semibold">Booking Reference</div>
+                <div class="fs-3 fw-bold font-monospace text-dark">@Model.BookingReference</div>
+            </div>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-5 text-muted">Current Status</dt>
+                <dd class="col-sm-7">
+                    <span class="badge bg-warning text-dark">@Model.Status</span>
+                </dd>
+
+                <dt class="col-sm-5 text-muted">Event Type</dt>
+                <dd class="col-sm-7 fw-semibold">@Model.EventType</dd>
+
+                <dt class="col-sm-5 text-muted">Event Date</dt>
+                <dd class="col-sm-7">@Model.EventDate.ToString("dd MMM yyyy")</dd>
+
+                <dt class="col-sm-5 text-muted">Guest Count</dt>
+                <dd class="col-sm-7">@Model.Guests guests</dd>
+
+                <dt class="col-sm-5 text-muted">Selected Package</dt>
+                <dd class="col-sm-7">@Model.PackageName (₹@Model.PricePerPlate.ToString("N0") / plate)</dd>
+
+                <dt class="col-sm-5 text-muted">Estimated Amount</dt>
+                <dd class="col-sm-7 fw-bold text-success">₹@Model.EstimatedAmount.ToString("N2") <small class="text-muted fw-normal">(non-binding)</small></dd>
+            </dl>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-between no-print">
+                <button type="button" class="btn btn-rr-outline" data-print-page="true">
+                    <i class="bi bi-printer me-1" aria-hidden="true"></i>Print Confirmation
+                </button>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-rr-outline" asp-controller="Booking" asp-action="Track">Track Status</a>
+                    <a class="btn btn-rr-primary" asp-controller="Home" asp-action="Index">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

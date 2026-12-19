@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Gallery";
+    var photos = new (string Path, string Title, string Caption)[]
+    {
+        ("/images/gallery/banquet-buffet.svg", "Royal Buffet Spread", "Elegant brassware and temperature-controlled chafing dishes."),
+        ("/images/gallery/live-chaat.svg", "Live Chaat Counter", "Interactive chef-manned street-food station prepared fresh."),
+        ("/images/gallery/wedding-mandap.svg", "Wedding Reception Setup", "Candlelit banquet tables and linen presentation."),
+        ("/images/gallery/dessert-bar.svg", "Artisanal Dessert Bar", "Warm Gulab Jamun, chilled Rasmalai, and festive mithai."),
+        ("/images/gallery/corporate-lunch.svg", "Corporate Gala Service", "Punctual buffet and uniformed hospitality team."),
+        ("/images/gallery/tandoor-station.svg", "Live Tandoor Station", "Hot butter naan and char-grilled paneer skewers.")
+    };
+}
+
+<section class="rr-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="rr-kicker text-success">Visual Showcase</span>
+            <h1>Event &amp; Culinary Gallery</h1>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Select any highlight below to inspect our buffet presentation, live stations, and banquet setups.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var photo in photos)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <button type="button"
+                            class="rr-card w-100 text-start p-0 border"
+                            data-gallery-item="true"
+                            data-img="@photo.Path"
+                            data-caption="@photo.Title — @photo.Caption"
+                            aria-label="Open @photo.Title in lightbox">
+                        <img src="@photo.Path" alt="@photo.Title" class="rr-card-img" loading="lazy" />
+                        <div class="p-3">
+                            <h2 class="h6 mb-1">@photo.Title</h2>
+                            <p class="small text-muted mb-0">@photo.Caption</p>
+                        </div>
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-labelledby="galleryLightboxCaption" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="h5 modal-title" id="galleryLightboxCaption">Gallery Preview</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 bg-dark text-center">
+                <img id="galleryLightboxImg" src="" alt="" class="img-fluid w-100" />
+            </div>
+        </div>
+    </div>
+</div>

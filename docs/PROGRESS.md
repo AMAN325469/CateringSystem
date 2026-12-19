@@ -1,14 +1,15 @@
 # Project Progress Log
 
-**Current Phase:** Phase 4 — Public Website, Booking Module, Contact & Tracking  
-**Next Exact Task:** Create `HomeController`, `BookingController`, `ContactController`, `SeoController` (`robots.txt`, `sitemap.xml`), and all public Razor views.  
-**Unresolved Errors:** None (36/36 Phase 3 unit tests passing).
+**Current Phase:** Phase 5 — Admin Authentication & Admin Area  
+**Next Exact Task:** Build `AccountController` (Login, Logout, AccessDenied, ChangePassword) and `Areas/Admin` controllers and Razor views (Dashboard, Bookings, MenuItems, Categories, Packages, Services, Customers, Messages).  
+**Unresolved Errors:** None.
 
 ## Phase Status
 - [x] Phase 1: Pre-flight, plan, repo, solution skeleton, `.gitignore`
 - [x] Phase 2: Database: models, DbContext, seeds, migration, SQL scripts, schema parity check
 - [x] Phase 3: Services, view models, security infrastructure
-- [ ] Phase 4: Public website + booking module + contact + tracking
+- [x] Phase 4: Public website + booking module + contact + tracking
+- [ ] Phase 5: Admin authentication + admin area + enhancements
 - [ ] Phase 5: Admin authentication + admin area + enhancements
 - [ ] Phase 6: Design polish, assets, responsiveness, accessibility, SEO
 - [ ] Phase 7: Unit, integration and end-to-end tests; fix defects

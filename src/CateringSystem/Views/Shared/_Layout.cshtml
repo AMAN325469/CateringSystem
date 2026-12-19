@@ -1,46 +1,127 @@
-﻿<!DOCTYPE html>
+﻿@inject Microsoft.Extensions.Options.IOptions<BrandOptions> BrandConfig
+@{
+    var brand = BrandConfig.Value;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var pageTitle = ViewData["Title"]?.ToString();
+    var fullTitle = string.IsNullOrWhiteSpace(pageTitle) ? brand.Name : $"{pageTitle} | {brand.Name}";
+    var metaDescription = ViewData["MetaDescription"]?.ToString()
+        ?? $"{brand.Name} — {brand.Tagline}. Book bespoke wedding, corporate, and house party catering online.";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - CateringSystem</title>
+    <title>@fullTitle</title>
+    <meta name="description" content="@metaDescription" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@metaDescription" />
+    <meta property="og:type" content="website" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/CateringSystem.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CateringSystem</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+    <header class="rr-navbar sticky-top no-print">
+        <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
+            <div class="container">
+                <a class="rr-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-flower1 rr-brand-accent" aria-hidden="true"></i>
+                    <span>@brand.Name</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
+                               asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link @(currentController == "Home" && currentAction == "About" ? "active" : "")"
+                               asp-controller="Home" asp-action="About">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Services" ? "active" : "")"
+                               asp-controller="Home" asp-action="Services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Menu" ? "active" : "")"
+                               asp-controller="Home" asp-action="Menu">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Packages" ? "active" : "")"
+                               asp-controller="Home" asp-action="Packages">Packages</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Gallery" ? "active" : "")"
+                               asp-controller="Home" asp-action="Gallery">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Booking" && currentAction == "Track" ? "active" : "")"
+                               asp-controller="Booking" asp-action="Track">Track Booking</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Contact" ? "active" : "")"
+                               asp-controller="Contact" asp-action="Index">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-rr-primary btn-sm" asp-controller="Booking" asp-action="Create">
+                                <i class="bi bi-calendar-check me-1" aria-hidden="true"></i>Book Event
+                            </a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="rr-footer no-print">
         <div class="container">
-            &copy; 2026 - CateringSystem - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h2 class="h5 text-white mb-2">@brand.Name</h2>
+                    <p class="small mb-2">@brand.Tagline</p>
+                    <p class="small mb-0">
+                        <i class="bi bi-geo-alt me-1 text-warning" aria-hidden="true"></i>@brand.Address
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h2 class="h6 text-uppercase text-warning mb-2">Quick Links</h2>
+                    <ul class="list-unstyled small mb-0 d-grid gap-1">
+                        <li><a asp-controller="Home" asp-action="Services">Our Services</a></li>
+                        <li><a asp-controller="Home" asp-action="Menu">Explore Menu</a></li>
+                        <li><a asp-controller="Home" asp-action="Packages">Catering Packages</a></li>
+                        <li><a asp-controller="Booking" asp-action="Create">Book an Event</a></li>
+                        <li><a asp-controller="Booking" asp-action="Track">Track Booking Status</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="h6 text-uppercase text-warning mb-2">Reach Us</h2>
+                    <ul class="list-unstyled small mb-3 d-grid gap-1">
+                        <li><i class="bi bi-telephone me-1" aria-hidden="true"></i>@brand.Phone</li>
+                        <li><i class="bi bi-envelope me-1" aria-hidden="true"></i>@brand.Email</li>
+                    </ul>
+                    <a class="small text-white-50" asp-controller="Account" asp-action="Login">
+                        <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Admin Portal
+                    </a>
+                </div>
+            </div>
+            <hr class="border-secondary my-4" />
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50 gap-2">
+                <span>&copy; @DateTime.Now.Year @brand.Name. All rights reserved.</span>
+                <span>MCA Mini Project (BMC-353)</span>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

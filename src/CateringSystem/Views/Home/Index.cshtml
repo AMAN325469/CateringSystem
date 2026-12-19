@@ -1,8 +1,182 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeViewModel
+@inject Microsoft.Extensions.Options.IOptions<BrandOptions> BrandConfig
+@{
+    ViewData["Title"] = "Home";
+    var brand = BrandConfig.Value;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="rr-hero">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="rr-kicker">@brand.Tagline</span>
+                <h1 class="mb-3">Memorable Feasts Crafted for Every Celebration</h1>
+                <p class="lead mb-4">
+                    From intimate house gatherings to grand wedding banquets and corporate galas,
+                    @brand.Name delivers authentic flavours, attentive service, and seamless event execution.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-rr-saffron btn-lg" asp-controller="Booking" asp-action="Create">
+                        <i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Book your event
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Home" asp-action="Packages">
+                        Explore packages
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <img src="~/images/hero-banquet.svg"
+                     alt="@brand.Name royal banquet catering presentation"
+                     class="img-fluid rounded shadow-lg border border-warning border-opacity-50" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="rr-trust-strip py-4">
+    <div class="container">
+        <div class="row text-center g-3">
+            <div class="col-6 col-md-3">
+                <div class="fw-bold text-dark"><i class="bi bi-award text-success me-1" aria-hidden="true"></i>FSSAI-Aligned Kitchens</div>
+                <small class="text-muted">Hygienic preparation &amp; fresh sourcing</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fw-bold text-dark"><i class="bi bi-people text-success me-1" aria-hidden="true"></i>10 to 5,000 Guests</div>
+                <small class="text-muted">Scalable service teams &amp; live counters</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fw-bold text-dark"><i class="bi bi-currency-rupee text-success me-1" aria-hidden="true"></i>Transparent Per-Plate Pricing</div>
+                <small class="text-muted">Instant non-binding booking estimates</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fw-bold text-dark"><i class="bi bi-clock-history text-success me-1" aria-hidden="true"></i>On-Time Setup</div>
+                <small class="text-muted">Dedicated event coordinator assigned</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="rr-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+            <div>
+                <span class="rr-kicker text-success">What We Offer</span>
+                <h2 class="mb-0">Featured Catering Services</h2>
+            </div>
+            <a class="btn btn-rr-outline btn-sm" asp-controller="Home" asp-action="Services">View all services</a>
+        </div>
+        <div class="row g-4">
+            @foreach (var service in Model.FeaturedServices)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <article class="rr-card h-100 d-flex flex-column">
+                        <img src="@(string.IsNullOrWhiteSpace(service.ImagePath) ? "/images/services/fallback.svg" : service.ImagePath)"
+                             alt="@service.ServiceName"
+                             class="rr-card-img"
+                             loading="lazy" />
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <h3 class="h5 mb-2">@service.ServiceName</h3>
+                            <p class="small text-muted flex-grow-1 mb-3">@service.Description</p>
+                            <a class="btn btn-rr-outline btn-sm align-self-start" asp-controller="Booking" asp-action="Create">
+                                Book this
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="rr-section rr-section-alt">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="rr-kicker text-success">Tailored Tiers</span>
+            <h2>Popular Catering Packages</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Choose a curated per-plate package or customize it with live counters and regional specialties.
+            </p>
+        </div>
+        <div class="row g-4">
+            @foreach (var pkg in Model.PopularPackages)
+            {
+                var inclusions = pkg.Description.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                <div class="col-md-4">
+                    <article class="rr-card h-100 p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h3 class="h4 mb-0">@pkg.PackageName</h3>
+                            <span class="badge rr-badge-saffron">@pkg.MinGuests–@pkg.MaxGuests guests</span>
+                        </div>
+                        <div class="rr-price-tag mb-3">
+                            ₹@pkg.Price.ToString("N0") <small class="fs-6 fw-normal text-muted">/ plate</small>
+                        </div>
+                        <ul class="list-unstyled small d-grid gap-2 mb-4 flex-grow-1">
+                            @foreach (var inc in inclusions)
+                            {
+                                <li><i class="bi bi-check2-circle text-success me-2" aria-hidden="true"></i>@inc</li>
+                            }
+                        </ul>
+                        <a class="btn btn-rr-primary w-100"
+                           asp-controller="Booking" asp-action="Create" asp-route-packageId="@pkg.PackageId">
+                            Choose @pkg.PackageName
+                        </a>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="rr-section">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <span class="rr-kicker text-success">Why Choose Us</span>
+                <h2 class="mb-3">Hospitality Built on Craft, Hygiene &amp; Punctuality</h2>
+                <p class="text-muted mb-4">
+                    Every celebration deserves calm execution behind the scenes. Our culinary brigade prepares each
+                    batch fresh using whole spices, standardized recipes, and temperature-controlled service ware.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-white border rounded">
+                            <h3 class="h6 mb-1"><i class="bi bi-stars text-warning me-2" aria-hidden="true"></i>Authentic Recipes</h3>
+                            <p class="small text-muted mb-0">Slow-simmered gravies, tandoor breads, and traditional mithai.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-white border rounded">
+                            <h3 class="h6 mb-1"><i class="bi bi-clipboard2-check text-success me-2" aria-hidden="true"></i>Clear Tracking</h3>
+                            <p class="small text-muted mb-0">Receive an instant booking reference and track approval online.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-4 bg-white border rounded-3">
+                    <span class="rr-kicker text-success">Client Confidence</span>
+                    <blockquote class="blockquote mb-3">
+                        <p class="fs-5 fst-italic">
+                            “Consistent flavours across 400+ plates, spotless buffet counters, and courteous uniformed
+                            staff from welcome drinks to the final dessert.”
+                        </p>
+                    </blockquote>
+                    <p class="small text-muted mb-0">
+                        Representative standard of hospitality delivered across weddings, family milestones, and corporate gatherings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-dark text-white">
+    <div class="container text-center">
+        <h2 class="h3 text-white mb-2">Planning an Upcoming Celebration?</h2>
+        <p class="text-white-50 mb-4">Reserve your event date in under two minutes and receive a unique tracking reference.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a class="btn btn-rr-saffron" asp-controller="Booking" asp-action="Create">Book your event</a>
+            <a class="btn btn-outline-light" asp-controller="Contact" asp-action="Index">Ask a question</a>
+        </div>
+    </div>
+</section>

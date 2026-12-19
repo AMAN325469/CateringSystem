@@ -1,0 +1,30 @@
+@model int
+@{
+    var title = Model switch
+    {
+        404 => "Page Not Found",
+        403 => "Access Denied",
+        _ => "Something Went Wrong"
+    };
+    var message = Model switch
+    {
+        404 => "The page you are looking for may have been moved or no longer exists.",
+        403 => "You do not have permission to view this resource.",
+        _ => "An unexpected error occurred while processing your request. Please try again shortly."
+    };
+    ViewData["Title"] = title;
+}
+
+<section class="rr-section">
+    <div class="container text-center" style="max-width: 600px;">
+        <div class="rr-card p-5">
+            <span class="badge rr-badge-chilli mb-3">HTTP @Model</span>
+            <h1 class="h2 mb-3">@title</h1>
+            <p class="text-muted mb-4">@message</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a class="btn btn-rr-primary" asp-controller="Home" asp-action="Index">Return Home</a>
+                <a class="btn btn-rr-outline" asp-controller="Contact" asp-action="Index">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
