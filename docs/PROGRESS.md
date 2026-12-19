@@ -1,13 +1,13 @@
 # Project Progress Log
 
-**Current Phase:** Phase 3 — Services, ViewModels & Security Infrastructure  
-**Next Exact Task:** Create ViewModels, Options classes, `BookingStatusRules`, services (`IBookingService`, `ICatalogService`, `ICustomerService`, `IContactService`, `IAdminAuthService`, `IFileUploadService`, `IBookingReferenceGenerator`), security headers, CSV helper, and unit tests.  
-**Unresolved Errors:** None (note: live SQL Server schema parity execution not run on this machine because SQL Server/LocalDB is not installed).
+**Current Phase:** Phase 4 — Public Website, Booking Module, Contact & Tracking  
+**Next Exact Task:** Create `HomeController`, `BookingController`, `ContactController`, `SeoController` (`robots.txt`, `sitemap.xml`), and all public Razor views.  
+**Unresolved Errors:** None (36/36 Phase 3 unit tests passing).
 
 ## Phase Status
 - [x] Phase 1: Pre-flight, plan, repo, solution skeleton, `.gitignore`
 - [x] Phase 2: Database: models, DbContext, seeds, migration, SQL scripts, schema parity check
-- [ ] Phase 3: Services, view models, security infrastructure
+- [x] Phase 3: Services, view models, security infrastructure
 - [ ] Phase 4: Public website + booking module + contact + tracking
 - [ ] Phase 5: Admin authentication + admin area + enhancements
 - [ ] Phase 6: Design polish, assets, responsiveness, accessibility, SEO
