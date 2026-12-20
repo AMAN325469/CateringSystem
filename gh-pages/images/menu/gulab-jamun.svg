@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Gulab Jamun">
+  <rect width="800" height="500" fill="#0F4A40"/>
+  <circle cx="400" cy="220" r="135" fill="#FFFFFF" fill-opacity="0.12" stroke="#E3A72F" stroke-width="4"/>
+  <circle cx="400" cy="220" r="95" fill="#E3A72F" fill-opacity="0.22"/>
+  <path d="M330 235 Q400 165 470 235 Z" fill="#E3A72F"/>
+  <rect x="315" y="242" width="170" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.88"/>
+  <text x="400" y="395" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#FFFFFF">Gulab Jamun</text>
+  <text x="400" y="435" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#E3A72F">Rose Cardamom Sweet</text>
+</svg>
